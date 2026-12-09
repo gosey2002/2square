@@ -363,6 +363,104 @@
     });
   });
 
+  /* ── 공유하기 · 링크 복사 ───────────────────────────── */
+  var toastEl = null;
+  var toastTimer = null;
+  var COPY_MSG = "링크가 복사되었습니다. 카카오톡에 붙여넣기 하세요!";
+  var COPY_FAIL = "링크를 복사하지 못했습니다. 주소창의 주소를 직접 복사해 주세요.";
+
+  function ensureToast() {
+    if (toastEl) return toastEl;
+    toastEl = document.createElement("div");
+    toastEl.className = "toast";
+    toastEl.setAttribute("role", "status");
+    toastEl.setAttribute("aria-live", "polite");
+    document.body.appendChild(toastEl);
+    return toastEl;
+  }
+  function showToast(msg) {
+    var el = ensureToast();
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      el.classList.remove("show");
+    }, 5000);
+  }
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.left = "0";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      ta.setSelectionRange(0, ta.value.length);
+    } catch (e) {
+      /* noop */
+    }
+    var ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (e) {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyLink(url, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(
+        function () {
+          done(true);
+        },
+        function () {
+          done(legacyCopy(url));
+        }
+      );
+    } else {
+      done(legacyCopy(url));
+    }
+  }
+  function shareData(btn) {
+    var canon = document.querySelector('link[rel="canonical"]');
+    var desc = document.querySelector('meta[name="description"]');
+    var title = (btn && btn.getAttribute("data-share-title")) || document.title;
+    var text = (btn && btn.getAttribute("data-share-text")) || (desc ? desc.content : document.title);
+    return {
+      title: title,
+      text: text,
+      url: canon && canon.href ? canon.href : window.location.href
+    };
+  }
+  function afterCopy(ok) {
+    showToast(ok ? COPY_MSG : COPY_FAIL);
+  }
+
+  document.querySelectorAll("[data-share]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var data = shareData(btn);
+      if (navigator.share) {
+        navigator.share(data).catch(function (err) {
+          // 사용자가 공유 시트를 닫은 경우는 그대로 종료
+          if (err && err.name === "AbortError") return;
+          copyLink(data.url, afterCopy);
+        });
+      } else {
+        copyLink(data.url, afterCopy);
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      copyLink(shareData(btn).url, afterCopy);
+    });
+  });
+
   /* ── 개인정보 처리방침 모달 ────────────────────────── */
   var modal = document.getElementById("privacyModal");
   if (modal) {

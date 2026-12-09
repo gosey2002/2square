@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gosey2002.github.io/2square/sitemap.xml
+Sitemap: https://2square.4usquare.co.kr/sitemap.xml
