@@ -49,6 +49,13 @@
     if (c.feeType === "유료") return '<span class="badge badge-pay">유료</span>';
     return '<span class="badge badge-check">지자체 확인</span>';
   }
+  function areaText(c) {
+    var sido = c.sido || "";
+    var city = c.city || "";
+    if (sido === "세종") return "세종";
+    var area = city.indexOf(sido) === 0 ? city : (sido + " " + city);
+    return c.region === sido ? area : c.region + " · " + area;
+  }
   function reserveBadge(c) {
     var map = {
       온라인: "badge-online",
@@ -113,7 +120,7 @@
       return (
         '<article class="course-card">' +
           '<div class="course-top">' +
-            '<span class="course-region">' + esc(c.region) + " · " + esc(c.sido) + " " + esc(c.city) + "</span>" +
+            '<span class="course-region">' + esc(areaText(c)) + "</span>" +
             '<h3 class="course-name">' + esc(c.name) + "</h3>" +
             '<p class="course-addr">' + esc(c.address) + "</p>" +
           "</div>" +
@@ -238,7 +245,7 @@
           '<p class="benefit-target"><strong>대상</strong> · ' + esc(b.target) + "</p>" +
           '<p class="benefit-note">' + esc(b.note) + "</p>" +
           '<a class="benefit-link" href="' + esc(b.link) + '" target="_blank" rel="noopener noreferrer">' +
-            esc(b.linkLabel) + " 공식 안내 <span aria-hidden=\"true\">↗</span></a>" +
+            esc(b.linkLabel) + " 바로가기 <span aria-hidden=\"true\">↗</span></a>" +
         "</article>"
       );
     }

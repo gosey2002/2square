@@ -391,6 +391,7 @@ li { margin-bottom: 0.35em; }
   background: var(--emerald-l);
 }
 .hub-icon svg { width: 30px; height: 30px; }
+.hub-card .course-region { align-self: flex-start; margin-bottom: 12px; }
 .hub-card h3 { margin-bottom: 8px; }
 .hub-card p { color: var(--ink-2); font-size: 0.97rem; margin-bottom: 18px; }
 .hub-more {
@@ -675,6 +676,7 @@ li { margin-bottom: 0.35em; }
 .step-list span { color: var(--ink-2); font-size: 0.95rem; }
 
 .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+.grid-2.align-start { align-items: start; }
 .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
 
 .panel {
