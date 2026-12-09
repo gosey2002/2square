@@ -1,0 +1,378 @@
+/* ==========================================================================
+   투스퀘어 (2Square) — 화면 동작
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  /* ── 공통: 헤더 스크롤 ─────────────────────────────── */
+  var header = document.querySelector(".site-header");
+  function onScroll() {
+    if (header) header.classList.toggle("is-scrolled", window.scrollY > 6);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ── 공통: 모바일 메뉴 ─────────────────────────────── */
+  var navToggle = document.querySelector(".nav-toggle");
+  var nav = document.querySelector(".nav");
+  if (navToggle && nav) {
+    navToggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    nav.addEventListener("click", function (e) {
+      if (e.target.closest("a")) {
+        nav.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  /* ── 공통: 연도 ────────────────────────────────────── */
+  document.querySelectorAll("[data-year]").forEach(function (el) {
+    el.textContent = String(new Date().getFullYear());
+  });
+
+  /* ── 공통: 도움말 유틸 ─────────────────────────────── */
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  function norm(s) {
+    return esc(s).toLowerCase().replace(/\s+/g, "");
+  }
+  function feeBadge(c) {
+    if (c.feeType === "무료") return '<span class="badge badge-free">무료</span>';
+    if (c.feeType === "유료") return '<span class="badge badge-pay">유료</span>';
+    return '<span class="badge badge-check">지자체 확인</span>';
+  }
+  function reserveBadge(c) {
+    var map = {
+      온라인: "badge-online",
+      현장: "badge",
+      전화: "badge",
+      확인: "badge-check"
+    };
+    var label = c.reserveType === "확인" ? "예약 확인 필요" : c.reserveType + " 접수";
+    return '<span class="badge ' + (map[c.reserveType] || "badge") + '">' + esc(label) + "</span>";
+  }
+
+  /* ==================================================================
+     파크골프장 목록
+     ================================================================== */
+  var grid = document.getElementById("courseGrid");
+
+  if (grid && window.SQ_COURSES) {
+    var state = { q: "", region: "전체", holes: "전체", fee: "전체", reserve: "전체", sort: "기본" };
+    var countEl = document.getElementById("courseCount");
+    var searchEl = document.getElementById("courseSearch");
+    var holesEl = document.getElementById("filterHoles");
+    var feeEl = document.getElementById("filterFee");
+    var reserveEl = document.getElementById("filterReserve");
+    var sortEl = document.getElementById("filterSort");
+    var resetEl = document.getElementById("filterReset");
+
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("q")) state.q = params.get("q");
+    if (params.get("region")) state.region = params.get("region");
+    if (searchEl && state.q) searchEl.value = state.q;
+
+    function matches(c) {
+      if (state.region !== "전체" && c.region !== state.region) return false;
+      if (state.holes === "9홀 이하" && c.holes > 9) return false;
+      if (state.holes === "18홀" && c.holes !== 18) return false;
+      if (state.holes === "27홀 이상" && c.holes < 27) return false;
+      if (state.fee === "무료" && c.feeType !== "무료") return false;
+      if (state.fee === "유료" && c.feeType !== "유료") return false;
+      if (state.reserve !== "전체" && c.reserveType !== state.reserve) return false;
+      if (state.q) {
+        var hay = norm(c.name + c.address + c.city + c.sido + c.region + c.reserve + c.fee);
+        var needle = norm(state.q);
+        if (hay.indexOf(needle) === -1) return false;
+      }
+      return true;
+    }
+
+    function sorted(list) {
+      var arr = list.slice();
+      if (state.sort === "이름순") {
+        arr.sort(function (a, b) { return a.name.localeCompare(b.name, "ko"); });
+      } else if (state.sort === "홀 많은 순") {
+        arr.sort(function (a, b) { return b.holes - a.holes; });
+      } else {
+        var order = { 수도권: 1, 강원: 2, 충청: 3, 영남: 4, 호남: 5, 제주: 6 };
+        arr.sort(function (a, b) { return (order[a.region] || 9) - (order[b.region] || 9); });
+      }
+      return arr;
+    }
+
+    function card(c) {
+      return (
+        '<article class="course-card">' +
+          '<div class="course-top">' +
+            '<span class="course-region">' + esc(c.region) + " · " + esc(c.sido) + " " + esc(c.city) + "</span>" +
+            '<h3 class="course-name">' + esc(c.name) + "</h3>" +
+            '<p class="course-addr">' + esc(c.address) + "</p>" +
+          "</div>" +
+          '<div class="course-body">' +
+            '<dl class="spec"><dt>규모</dt><dd>' + c.holes + "홀</dd></dl>" +
+            '<dl class="spec"><dt>이용료</dt><dd>' + esc(c.fee) + "</dd></dl>" +
+            '<dl class="spec"><dt>예약</dt><dd>' + esc(c.reserve) + "</dd></dl>" +
+            '<dl class="spec"><dt>휴장</dt><dd>' + esc(c.closed) + "</dd></dl>" +
+            '<dl class="spec"><dt>운영</dt><dd>' + esc(c.hours) + "</dd></dl>" +
+            '<div class="badges">' +
+              '<span class="badge badge-holes">' + c.holes + "홀</span>" +
+              feeBadge(c) + reserveBadge(c) +
+            "</div>" +
+            '<p class="course-note">' + esc(c.note) + "</p>" +
+          "</div>" +
+          '<div class="course-foot">' +
+            '<a class="btn btn-ghost btn-sm" href="' + esc(c.link) + '" target="_blank" rel="noopener noreferrer">' +
+              esc(c.linkLabel) + ' <span aria-hidden="true">↗</span></a>' +
+          "</div>" +
+        "</article>"
+      );
+    }
+
+    function render() {
+      var list = sorted(window.SQ_COURSES.filter(matches));
+      grid.innerHTML = list.length
+        ? list.map(card).join("")
+        : '<div class="empty-state"><div class="big" aria-hidden="true">⛳</div>' +
+          "<p><strong>조건에 맞는 구장이 없습니다.</strong></p>" +
+          "<p>권역이나 조건을 바꿔 다시 찾아보세요.</p></div>";
+      if (countEl) countEl.textContent = String(list.length);
+      document.querySelectorAll("[data-region]").forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-region") === state.region ? "true" : "false");
+      });
+    }
+
+    document.querySelectorAll("[data-region]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.region = b.getAttribute("data-region");
+        render();
+      });
+    });
+    if (searchEl) {
+      searchEl.addEventListener("input", function () {
+        state.q = searchEl.value.trim();
+        render();
+      });
+    }
+    if (holesEl) holesEl.addEventListener("change", function () { state.holes = holesEl.value; render(); });
+    if (feeEl) feeEl.addEventListener("change", function () { state.fee = feeEl.value; render(); });
+    if (reserveEl) reserveEl.addEventListener("change", function () { state.reserve = reserveEl.value; render(); });
+    if (sortEl) sortEl.addEventListener("change", function () { state.sort = sortEl.value; render(); });
+    if (resetEl) {
+      resetEl.addEventListener("click", function () {
+        state = { q: "", region: "전체", holes: "전체", fee: "전체", reserve: "전체", sort: "기본" };
+        if (searchEl) searchEl.value = "";
+        [holesEl, feeEl, reserveEl, sortEl].forEach(function (el) { if (el) el.selectedIndex = 0; });
+        render();
+      });
+    }
+
+    render();
+
+    var form = document.getElementById("courseSearchForm");
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        render();
+        grid.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+  }
+
+  /* ==================================================================
+     홈: 추천 구장
+     ================================================================== */
+  var featured = document.getElementById("featuredGrid");
+  if (featured && window.SQ_COURSES) {
+    var picks = ["woldeukeop", "solteo", "soyanggang", "busan-hwamyeong", "suncheon-sangsa", "jeju-chilsipri"];
+    featured.innerHTML = picks.map(function (id) {
+      var c = window.SQ_COURSES.filter(function (x) { return x.id === id; })[0];
+      if (!c) return "";
+      return (
+        '<a class="hub-card" href="parkgolf.html?q=' + encodeURIComponent(c.name.split(" ")[0]) + '">' +
+          '<span class="course-region">' + esc(c.region) + " · " + esc(c.city) + "</span>" +
+          "<h3>" + esc(c.name) + "</h3>" +
+          "<p>" + c.holes + "홀 · " + esc(c.fee) + "</p>" +
+          '<span class="hub-more">자세히 보기 <span aria-hidden="true">→</span></span>' +
+        "</a>"
+      );
+    }).join("");
+  }
+
+  /* ==================================================================
+     문화·관광 혜택
+     ================================================================== */
+  var bGrid = document.getElementById("benefitGrid");
+  if (bGrid && window.SQ_BENEFITS) {
+    var bState = { q: "", region: "전체", type: "전체" };
+    var bCount = document.getElementById("benefitCount");
+    var bSearch = document.getElementById("benefitSearch");
+
+    function bMatch(b) {
+      if (bState.region !== "전체" && b.region !== bState.region && !(bState.region !== "전국" && b.region === "전국")) return false;
+      if (bState.type !== "전체" && b.type !== bState.type) return false;
+      if (bState.q) {
+        var hay = norm(b.title + b.target + b.value + b.note + b.type + b.region);
+        if (hay.indexOf(norm(bState.q)) === -1) return false;
+      }
+      return true;
+    }
+
+    function bCard(b) {
+      return (
+        '<article class="benefit-card">' +
+          '<div class="benefit-head">' +
+            '<span class="course-region">' + esc(b.region) + "</span>" +
+            '<span class="badge">' + esc(b.type) + "</span>" +
+          "</div>" +
+          "<h3>" + esc(b.title) + "</h3>" +
+          '<p class="benefit-value">' + esc(b.value) + "</p>" +
+          '<p class="benefit-target"><strong>대상</strong> · ' + esc(b.target) + "</p>" +
+          '<p class="benefit-note">' + esc(b.note) + "</p>" +
+          '<a class="benefit-link" href="' + esc(b.link) + '" target="_blank" rel="noopener noreferrer">' +
+            esc(b.linkLabel) + " 공식 안내 <span aria-hidden=\"true\">↗</span></a>" +
+        "</article>"
+      );
+    }
+
+    function bRender() {
+      var list = window.SQ_BENEFITS.filter(bMatch);
+      bGrid.innerHTML = list.length
+        ? list.map(bCard).join("")
+        : '<div class="empty-state"><div class="big" aria-hidden="true">🍃</div>' +
+          "<p><strong>조건에 맞는 혜택이 없습니다.</strong></p>" +
+          "<p>권역이나 유형을 바꿔 다시 찾아보세요.</p></div>";
+      if (bCount) bCount.textContent = String(list.length);
+      document.querySelectorAll("[data-bregion]").forEach(function (el) {
+        el.setAttribute("aria-pressed", el.getAttribute("data-bregion") === bState.region ? "true" : "false");
+      });
+      document.querySelectorAll("[data-btype]").forEach(function (el) {
+        el.setAttribute("aria-pressed", el.getAttribute("data-btype") === bState.type ? "true" : "false");
+      });
+    }
+
+    document.querySelectorAll("[data-bregion]").forEach(function (el) {
+      el.addEventListener("click", function () { bState.region = el.getAttribute("data-bregion"); bRender(); });
+    });
+    document.querySelectorAll("[data-btype]").forEach(function (el) {
+      el.addEventListener("click", function () { bState.type = el.getAttribute("data-btype"); bRender(); });
+    });
+    if (bSearch) {
+      bSearch.addEventListener("input", function () { bState.q = bSearch.value.trim(); bRender(); });
+    }
+    bRender();
+  }
+
+  /* ==================================================================
+     상담 신청 폼 (FormSubmit)
+     ================================================================== */
+  var SUBMIT_EMAIL = "realoio@naver.com";
+  var FORM_ENDPOINT = "https://formsubmit.co/ajax/" + SUBMIT_EMAIL;
+  var startedAt = Date.now();
+
+  document.querySelectorAll("[data-consult-form]").forEach(function (form) {
+    var status = form.querySelector(".form-status");
+    var kind = form.getAttribute("data-consult-form");
+
+    function setStatus(cls, msg) {
+      if (!status) return;
+      status.className = "form-status show " + cls;
+      status.textContent = msg;
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      var name = form.querySelector('[name="name"]');
+      var phone = form.querySelector('[name="phone"]');
+      var agree = form.querySelector('[name="agree"]');
+      var honey = form.querySelector('[name="_honey"]');
+
+      if (honey && honey.value) return; // 스팸 봇
+      if (Date.now() - startedAt < 2500) {
+        setStatus("err", "잠시 후 다시 신청해 주세요.");
+        return;
+      }
+      if (!name || name.value.trim().length < 2) {
+        setStatus("err", "이름을 두 글자 이상 입력해 주세요.");
+        if (name) name.focus();
+        return;
+      }
+      var digits = (phone ? phone.value : "").replace(/[^0-9]/g, "");
+      if (digits.length < 9 || digits.length > 11) {
+        setStatus("err", "연락처를 정확히 입력해 주세요. (예: 010-1234-5678)");
+        if (phone) phone.focus();
+        return;
+      }
+      if (!agree || !agree.checked) {
+        setStatus("err", "개인정보 수집·이용에 동의해 주세요.");
+        if (agree) agree.focus();
+        return;
+      }
+
+      var data = { _subject: "[투스퀘어] " + kind + " 상담 신청", _template: "table", _captcha: "false" };
+      new FormData(form).forEach(function (value, key) {
+        if (key === "agree" || key === "_honey") return;
+        data[key] = value;
+      });
+      data["접수 구분"] = kind;
+      data["신청 페이지"] = window.location.href;
+
+      setStatus("busy", "신청 내용을 보내는 중입니다…");
+      var btn = form.querySelector('[type="submit"]');
+      if (btn) btn.disabled = true;
+
+      fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(data)
+      })
+        .then(function (res) { return res.json().catch(function () { return {}; }); })
+        .then(function (res) {
+          if (res && (res.success === "true" || res.success === true)) {
+            setStatus("ok", "상담 신청이 접수되었습니다. 영업일 기준 1~2일 안에 연락드리겠습니다.");
+            form.reset();
+          } else {
+            throw new Error("fail");
+          }
+        })
+        .catch(function () {
+          setStatus(
+            "err",
+            "전송이 되지 않았습니다. 잠시 후 다시 시도하시거나 070-8984-7400으로 전화 주세요."
+          );
+        })
+        .finally(function () {
+          if (btn) btn.disabled = false;
+        });
+    });
+  });
+
+  /* ── 개인정보 처리방침 모달 ────────────────────────── */
+  var modal = document.getElementById("privacyModal");
+  if (modal) {
+    document.querySelectorAll("[data-open-privacy]").forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        modal.classList.add("open");
+        modal.querySelector(".modal-close").focus();
+      });
+    });
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal || e.target.hasAttribute("data-close-privacy")) {
+        modal.classList.remove("open");
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") modal.classList.remove("open");
+    });
+  }
+})();
