@@ -1006,6 +1006,7 @@ li { margin-bottom: 0.35em; }
   cursor: pointer;
   box-shadow: 0 6px 16px rgba(15, 139, 108, 0.28);
 }
+.install-cta-icon { width: 22px; height: 22px; flex: 0 0 auto; }
 .install-cta-main:hover { background: var(--emerald-d); }
 .install-cta-main:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
 .install-cta-x {

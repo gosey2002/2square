@@ -549,7 +549,7 @@
         }).join("");
         guide.innerHTML =
           '<div class="modal-box install-guide" role="dialog" aria-modal="true" aria-labelledby="installGuideTitle">' +
-            '<h3 id="installGuideTitle">📱 홈 화면에 앱 설치</h3>' +
+            '<h3 id="installGuideTitle">홈 화면에 앱 설치</h3>' +
             '<p class="install-guide-lead">바탕화면에 아이콘을 만들어 두면 주소를 치지 않고 한 번에 열 수 있습니다.</p>' +
             '<ol class="install-guide-list">' + list + "</ol>" +
             '<button type="button" class="btn btn-primary modal-close" data-close-install>확인했습니다</button>' +
@@ -588,7 +588,12 @@
       bar.className = "install-cta";
       bar.id = "installBar";
       bar.innerHTML =
-        '<button type="button" class="install-cta-main">📱 홈 화면에 앱 설치</button>' +
+        '<button type="button" class="install-cta-main">' +
+          '<svg class="install-cta-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
+            '<rect x="7" y="2.5" width="10" height="19" rx="3"></rect><path d="M10.4 18.6h3.2"></path>' +
+          "</svg>" +
+          "홈 화면에 앱 설치" +
+        "</button>" +
         '<button type="button" class="install-cta-x" aria-label="설치 안내 닫기">✕</button>';
       document.body.appendChild(bar);
       bar.querySelector(".install-cta-main").addEventListener("click", startInstall);
