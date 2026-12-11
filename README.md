@@ -15,7 +15,10 @@
 | `guide.html` | 파크골프 입문 가이드 |
 | `assets/data.js` | 구장·혜택 데이터 (여기만 고치면 목록이 바뀝니다) |
 | `assets/style.css` | 디자인 토큰과 전체 레이아웃 |
-| `assets/app.js` | 필터·검색·폼 전송 동작 |
+| `assets/app.js` | 필터·검색·폼 전송 동작, 서비스워커 등록·홈 화면 설치 안내 |
+| `manifest.webmanifest` | PWA 매니페스트(앱 이름·아이콘·standalone 실행) |
+| `sw.js` | 서비스워커(네트워크 우선 + 오프라인 캐시 대체) |
+| `assets/icons/` | 앱 아이콘 192·512·maskable·apple-touch |
 
 ## 데이터 고치는 법
 
@@ -32,6 +35,14 @@ var SUBMIT_EMAIL = "realoio@naver.com";
 
 FormSubmit(`https://formsubmit.co/ajax/<이메일>`)으로 전송하며, 첫 전송 후 수신 메일함에서
 활성화 링크를 한 번 눌러야 알림이 도착합니다.
+
+## 앱 설치(PWA)
+
+6개 페이지 `<head>`에 매니페스트·테마컬러·apple-touch-icon이 들어 있고, `assets/app.js`가
+서비스워커(`/sw.js`)를 등록하고 "📱 홈 화면에 앱 설치" 안내를 띄웁니다.
+Android/Chrome은 `beforeinstallprompt` 원터치 설치, iOS는 공유 버튼 → 홈 화면에 추가 안내로
+안내 문구가 달라집니다. 이미 앱(standalone)으로 열려 있으면 안내는 숨겨집니다.
+`assets/style.css`·`assets/app.js`를 고치면 쿼리 버전(`?v=`)과 `sw.js`의 `CACHE` 이름을 함께 올립니다.
 
 ## 배포
 

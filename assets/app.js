@@ -480,4 +480,147 @@
       if (e.key === "Escape") modal.classList.remove("open");
     });
   }
+  /* ── 공통: PWA (서비스워커 등록 + 홈 화면 설치) ────── */
+  var isStandalone =
+    (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+    window.navigator.standalone === true;
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/sw.js").catch(function () {});
+    });
+  }
+
+  if (!isStandalone) {
+    var ua = navigator.userAgent || "";
+    var isIOS = /iPad|iPhone|iPod/.test(ua) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var isAndroid = /Android/.test(ua);
+    var DISMISS_KEY = "t2s_install_hide_until";
+    var deferredPrompt = null;
+    var installBar = null;
+
+    function installHidden() {
+      try {
+        return Number(localStorage.getItem(DISMISS_KEY) || 0) > Date.now();
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function hideInstallBar() {
+      try {
+        localStorage.setItem(DISMISS_KEY, String(Date.now() + 1000 * 60 * 60 * 24 * 30));
+      } catch (e) {}
+      if (installBar && installBar.parentNode) installBar.parentNode.removeChild(installBar);
+      installBar = null;
+    }
+
+    function closeGuide() {
+      var guide = document.getElementById("installGuide");
+      if (guide) guide.classList.remove("open");
+    }
+
+    function guideSteps() {
+      if (isIOS) {
+        return [
+          "화면 <b>아래 가운데</b>의 <b>공유 버튼</b>(□ 안에 ↑)을 누릅니다.",
+          "목록을 조금 내려 <b>홈 화면에 추가</b>를 누릅니다.",
+          "오른쪽 위 <b>추가</b>를 누르면 바탕화면에 <b>투스퀘어</b> 앱이 생깁니다.",
+          "다음부터는 바탕화면의 투스퀘어 아이콘을 누르면 바로 열립니다."
+        ];
+      }
+      return [
+        "브라우저 <b>오른쪽 위 메뉴</b>(⋮ 또는 ≡)를 누릅니다.",
+        "<b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 누릅니다.",
+        "<b>설치</b>를 누르면 바탕화면에 <b>투스퀘어</b> 앱이 생깁니다.",
+        "다음부터는 바탕화면의 투스퀘어 아이콘을 누르면 바로 열립니다."
+      ];
+    }
+
+    function openGuide() {
+      var guide = document.getElementById("installGuide");
+      if (!guide) {
+        guide = document.createElement("div");
+        guide.className = "modal";
+        guide.id = "installGuide";
+        var list = guideSteps().map(function (t) {
+          return "<li>" + t + "</li>";
+        }).join("");
+        guide.innerHTML =
+          '<div class="modal-box install-guide" role="dialog" aria-modal="true" aria-labelledby="installGuideTitle">' +
+            '<h3 id="installGuideTitle">📱 홈 화면에 앱 설치</h3>' +
+            '<p class="install-guide-lead">바탕화면에 아이콘을 만들어 두면 주소를 치지 않고 한 번에 열 수 있습니다.</p>' +
+            '<ol class="install-guide-list">' + list + "</ol>" +
+            '<button type="button" class="btn btn-primary modal-close" data-close-install>확인했습니다</button>' +
+          "</div>";
+        document.body.appendChild(guide);
+        guide.addEventListener("click", function (e) {
+          if (e.target === guide || e.target.hasAttribute("data-close-install")) closeGuide();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") closeGuide();
+        });
+      }
+      guide.classList.add("open");
+      var btn = guide.querySelector("[data-close-install]");
+      if (btn) btn.focus();
+    }
+
+    function startInstall() {
+      if (deferredPrompt) {
+        var p = deferredPrompt;
+        deferredPrompt = null;
+        p.prompt();
+        if (p.userChoice && p.userChoice.then) {
+          p.userChoice.then(function (choice) {
+            if (choice && choice.outcome === "accepted") hideInstallBar();
+          }).catch(function () {});
+        }
+        return;
+      }
+      openGuide();
+    }
+
+    function showInstallBar() {
+      if (installBar || document.getElementById("installBar") || installHidden()) return;
+      var bar = document.createElement("div");
+      bar.className = "install-cta";
+      bar.id = "installBar";
+      bar.innerHTML =
+        '<button type="button" class="install-cta-main">📱 홈 화면에 앱 설치</button>' +
+        '<button type="button" class="install-cta-x" aria-label="설치 안내 닫기">✕</button>';
+      document.body.appendChild(bar);
+      bar.querySelector(".install-cta-main").addEventListener("click", startInstall);
+      bar.querySelector(".install-cta-x").addEventListener("click", hideInstallBar);
+      installBar = bar;
+    }
+
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      showInstallBar();
+    });
+
+    window.addEventListener("appinstalled", function () {
+      deferredPrompt = null;
+      if (installBar && installBar.parentNode) installBar.parentNode.removeChild(installBar);
+      installBar = null;
+    });
+
+    if (isIOS) {
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", showInstallBar);
+      } else {
+        showInstallBar();
+      }
+    } else if (isAndroid) {
+      // 원터치 프롬프트가 아직 준비되지 않은 첫 방문에서도 안내는 보이게
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.ready.then(showInstallBar).catch(function () {});
+      } else {
+        setTimeout(showInstallBar, 1500);
+      }
+    }
+  }
 })();

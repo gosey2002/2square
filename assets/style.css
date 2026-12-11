@@ -968,6 +968,115 @@ li { margin-bottom: 0.35em; }
   .toast { bottom: calc(86px + env(safe-area-inset-bottom)); }
 }
 
+/* ── PWA 홈 화면 설치 안내 ──────────────────────────── */
+.install-cta {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 85;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  background: var(--paper);
+  border: 1px solid var(--emerald-l2);
+  border-radius: 999px;
+  box-shadow: var(--shadow-l);
+  animation: installIn 0.35s ease-out;
+}
+@keyframes installIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.install-cta-main {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 54px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--emerald);
+  color: #fff;
+  font: inherit;
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(15, 139, 108, 0.28);
+}
+.install-cta-main:hover { background: var(--emerald-d); }
+.install-cta-main:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+.install-cta-x {
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  margin-right: 2px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ivory-2);
+  color: var(--ink-3);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+.install-cta-x:hover { background: var(--line); color: var(--ink); }
+
+/* 설치 안내 모달 */
+.install-guide .install-guide-lead {
+  margin: 6px 0 0;
+  color: var(--ink-2);
+  font-size: 0.98rem;
+}
+.install-guide-list {
+  margin: 20px 0 6px;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.install-guide-list li {
+  position: relative;
+  margin: 0 0 16px;
+  padding-left: 48px;
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+.install-guide-list li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--emerald-l);
+  color: var(--emerald-d);
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+.install-guide .modal-close { margin-top: 10px; }
+
+@media (max-width: 760px) {
+  .install-cta {
+    left: 12px;
+    right: 12px;
+    bottom: calc(86px + env(safe-area-inset-bottom));
+    justify-content: space-between;
+  }
+  .install-cta-main {
+    flex: 1 1 auto;
+    font-size: 1.02rem;
+    padding: 0 16px;
+  }
+}
+
 @media print {
-  .site-header, .mobile-nav, .hero-actions, .filter-panel, .site-footer, .share-band, .toast { display: none; }
+  .site-header, .mobile-nav, .hero-actions, .filter-panel, .site-footer, .share-band, .toast, .install-cta { display: none; }
 }
