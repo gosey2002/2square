@@ -7,6 +7,7 @@
 
 window.SQ_COURSES = [
   /* ── 수도권 ─────────────────────────────────────────── */
+
   {
     id: "woldeukeop",
     name: "월드컵공원 파크골프장",
@@ -25,6 +26,7 @@ window.SQ_COURSES = [
     linkLabel: "서울시 공공서비스예약",
     note: "제1구장과 제2구장을 따로 예약합니다. 동절기(12~3월)는 잔디 보호로 휴장하는 해가 많아 방문 전 공지 확인이 필요합니다."
   },
+
   {
     id: "tancheon",
     name: "탄천 파크골프장",
@@ -43,6 +45,7 @@ window.SQ_COURSES = [
     linkLabel: "강남구청",
     note: "도심에서 접근하기 쉬운 27홀 구장입니다. 요금·운영 시간은 계절과 공단 공지에 따라 달라질 수 있습니다."
   },
+
   {
     id: "anyangcheon",
     name: "안양천 파크골프장",
@@ -60,60 +63,6 @@ window.SQ_COURSES = [
     link: "https://www.guro.go.kr",
     linkLabel: "구로구청",
     note: "장비 대여가 없어 채·공은 직접 준비해야 합니다. 우안 신도림동에는 9홀 구장이 따로 있습니다."
-  },
-  {
-    id: "solteo",
-    name: "솔터파크골프장",
-    region: "수도권",
-    sido: "경기",
-    city: "김포시",
-    address: "경기 김포시 김포한강3로 313",
-    holes: 18,
-    fee: "1회 3,000원 · 관외 4,500원 · 채·공 대여 1,000원",
-    feeType: "유료",
-    reserve: "김포시민 온라인 예약 / 관외 현장 접수",
-    reserveType: "온라인",
-    closed: "월 1회 정기휴관 및 동절기 휴장 (공지 확인)",
-    hours: "06:00~22:00 (야간 조명)",
-    link: "https://www.guc.or.kr",
-    linkLabel: "김포도시공사",
-    note: "평지형 9홀과 산악형 9홀로 구성된 김포 최초 정규 18홀 구장입니다. 김포시민은 온라인 예약 후 24시간 안에 결제해야 확정됩니다."
-  },
-  {
-    id: "giheung",
-    name: "기흥호수공원 파크골프장",
-    region: "수도권",
-    sido: "경기",
-    city: "용인시",
-    address: "경기 용인시 기흥구 덕영대로 1826 (하갈동)",
-    holes: 14,
-    fee: "무료",
-    feeType: "무료",
-    reserve: "용인시민 현장 선착순 / 관외 온라인 사전예약",
-    reserveType: "온라인",
-    closed: "매주 화요일, 3~4월 잔디 생육기",
-    hours: "동절기 07:00~18:00 (클럽 거치 마감 17:00)",
-    link: "https://publicsports.yongin.go.kr",
-    linkLabel: "용인시 공공체육시설 통합예약",
-    note: "관외 이용자는 매월 18일 오전 9시부터 다음 달 예약을 받습니다. 시설당 하루 1회·월 3회까지 이용할 수 있습니다."
-  },
-  {
-    id: "yeoju-daesin",
-    name: "여주 대신파크골프장",
-    region: "수도권",
-    sido: "경기",
-    city: "여주시",
-    address: "경기 여주시 대신면 여양로 1933",
-    holes: 36,
-    fee: "2027년 1월 1일부터 시민 5,000원 · 외지인 20,000원 (70세 이상 감면)",
-    feeType: "유료",
-    reserve: "여주시 예약 안내",
-    reserveType: "온라인",
-    closed: "지자체 공지 확인",
-    hours: "1일 이용 6시간 이내 (조례 기준)",
-    link: "https://www.yeoju.go.kr",
-    linkLabel: "여주시청",
-    note: "2026년 12월 조례가 통과되어 2027년 1월 1일부터 새 요금이 적용됩니다. 외지인 이용객에게는 구장별로 여주 지역화폐를 지급합니다."
   },
 
   {
@@ -155,6 +104,82 @@ window.SQ_COURSES = [
   },
 
   {
+    id: "incheon-gyeyang",
+    name: "계양경기장 파크골프장",
+    region: "수도권",
+    sido: "인천",
+    city: "계양구",
+    address: "인천 계양구 봉오대로 855",
+    holes: 18,
+    fee: "1회 2,200원",
+    feeType: "유료",
+    reserve: "운영 문의 032-456-2260 (인천시설공단 계양경기장팀)",
+    reserveType: "전화",
+    closed: "매주 월요일",
+    hours: "동절기 08:00~19:20 / 하절기 08:00~21:15",
+    link: "https://www.incheon.go.kr/health/HE050230",
+    linkLabel: "인천광역시 체육시설 안내",
+    note: "2026년 문을 연 한국잔디 18홀 구장입니다. 겨울철에도 운영해 동절기에도 라운딩을 할 수 있습니다."
+  },
+
+  {
+    id: "solteo",
+    name: "솔터파크골프장",
+    region: "수도권",
+    sido: "경기",
+    city: "김포시",
+    address: "경기 김포시 김포한강3로 313",
+    holes: 18,
+    fee: "1회 3,000원 · 관외 4,500원 · 채·공 대여 1,000원",
+    feeType: "유료",
+    reserve: "김포시민 온라인 예약 / 관외 현장 접수",
+    reserveType: "온라인",
+    closed: "월 1회 정기휴관 및 동절기 휴장 (공지 확인)",
+    hours: "06:00~22:00 (야간 조명)",
+    link: "https://www.guc.or.kr",
+    linkLabel: "김포도시공사",
+    note: "평지형 9홀과 산악형 9홀로 구성된 김포 최초 정규 18홀 구장입니다. 김포시민은 온라인 예약 후 24시간 안에 결제해야 확정됩니다."
+  },
+
+  {
+    id: "giheung",
+    name: "기흥호수공원 파크골프장",
+    region: "수도권",
+    sido: "경기",
+    city: "용인시",
+    address: "경기 용인시 기흥구 덕영대로 1826 (하갈동)",
+    holes: 14,
+    fee: "무료",
+    feeType: "무료",
+    reserve: "용인시민 현장 선착순 / 관외 온라인 사전예약",
+    reserveType: "온라인",
+    closed: "매주 화요일, 3~4월 잔디 생육기",
+    hours: "동절기 07:00~18:00 (클럽 거치 마감 17:00)",
+    link: "https://publicsports.yongin.go.kr",
+    linkLabel: "용인시 공공체육시설 통합예약",
+    note: "관외 이용자는 매월 18일 오전 9시부터 다음 달 예약을 받습니다. 시설당 하루 1회·월 3회까지 이용할 수 있습니다."
+  },
+
+  {
+    id: "yeoju-daesin",
+    name: "여주 대신파크골프장",
+    region: "수도권",
+    sido: "경기",
+    city: "여주시",
+    address: "경기 여주시 대신면 여양로 1933",
+    holes: 36,
+    fee: "2027년 1월 1일부터 시민 5,000원 · 외지인 20,000원 (70세 이상 감면)",
+    feeType: "유료",
+    reserve: "여주시 예약 안내",
+    reserveType: "온라인",
+    closed: "지자체 공지 확인",
+    hours: "1일 이용 6시간 이내 (조례 기준)",
+    link: "https://www.yeoju.go.kr",
+    linkLabel: "여주시청",
+    note: "2026년 12월 조례가 통과되어 2027년 1월 1일부터 새 요금이 적용됩니다. 외지인 이용객에게는 구장별로 여주 지역화폐를 지급합니다."
+  },
+
+  {
     id: "hanam-dangjeong",
     name: "하남 당정근린공원 파크골프장",
     region: "수도권",
@@ -193,25 +218,6 @@ window.SQ_COURSES = [
   },
 
   {
-    id: "incheon-gyeyang",
-    name: "계양경기장 파크골프장",
-    region: "수도권",
-    sido: "인천",
-    city: "계양구",
-    address: "인천 계양구 봉오대로 855",
-    holes: 18,
-    fee: "1회 2,200원",
-    feeType: "유료",
-    reserve: "운영 문의 032-456-2260 (인천시설공단 계양경기장팀)",
-    reserveType: "전화",
-    closed: "매주 월요일",
-    hours: "동절기 08:00~19:20 / 하절기 08:00~21:15",
-    link: "https://www.incheon.go.kr/health/HE050230",
-    linkLabel: "인천광역시 체육시설 안내",
-    note: "2026년 문을 연 한국잔디 18홀 구장입니다. 겨울철에도 운영해 동절기에도 라운딩을 할 수 있습니다."
-  },
-
-  {
     id: "paju-simhaksan",
     name: "심학산 파크골프장",
     region: "수도권",
@@ -231,6 +237,7 @@ window.SQ_COURSES = [
   },
 
   /* ── 강원 ───────────────────────────────────────────── */
+
   {
     id: "soyanggang",
     name: "춘천 소양강파크골프장",
@@ -249,6 +256,7 @@ window.SQ_COURSES = [
     linkLabel: "춘천시청",
     note: "A·B·C·D 각 9홀로 1구장·2구장이 나뉩니다. 대회가 있는 날은 한쪽 구장만 막는 경우가 많습니다."
   },
+
   {
     id: "chuncheon-seomyeon",
     name: "춘천 서면파크골프장",
@@ -267,6 +275,7 @@ window.SQ_COURSES = [
     linkLabel: "춘천시청",
     note: "소양강 구장이 대회로 막히는 날 같은 예약 시스템에서 잡을 수 있는 18홀 구장입니다."
   },
+
   {
     id: "gangneung",
     name: "강릉파크골프장",
@@ -285,6 +294,7 @@ window.SQ_COURSES = [
     linkLabel: "강릉시청",
     note: "관외 이용은 전화로 회차와 자격을 먼저 확인하는 편이 안전합니다."
   },
+
   {
     id: "wonju-taejang",
     name: "원주 태장파크골프장",
@@ -381,6 +391,7 @@ window.SQ_COURSES = [
   },
 
   /* ── 충청 ───────────────────────────────────────────── */
+
   {
     id: "sejong-geumgang",
     name: "세종 금강파크골프장",
@@ -399,6 +410,7 @@ window.SQ_COURSES = [
     linkLabel: "세종시 통합예약",
     note: "관외 이용자는 세종시 통합예약에서 회차를 먼저 잡아야 합니다. 무료 9홀 구장과 예약 방식이 다릅니다."
   },
+
   {
     id: "sejong-jungang",
     name: "세종 중앙공원 파크골프장",
@@ -417,6 +429,26 @@ window.SQ_COURSES = [
     linkLabel: "세종시 통합예약",
     note: "무료 구장도 입장 확인 절차가 있습니다. 무인발권기 운영 여부는 당일 현장 안내를 확인하세요."
   },
+
+  {
+    id: "daejeon-gapcheon",
+    name: "대전 갑천파크골프장 1구장",
+    region: "충청",
+    sido: "대전",
+    city: "유성구",
+    address: "대전 유성구 탑립동 184-4",
+    holes: 18,
+    fee: "무료",
+    feeType: "무료",
+    reserve: "대전시민 현장 선착순 / 관외 사전예약",
+    reserveType: "온라인",
+    closed: "지자체 공지 확인",
+    hours: "관외 오전 09:00~13:00 / 오후 14:00~18:00",
+    link: "https://www.daejeon.go.kr",
+    linkLabel: "대전광역시",
+    note: "관외 이용자는 이용일 4주 전부터 2일 전까지 대전시설관리공단 통합예약에서 신청합니다. 하루 관외 정원은 40명입니다."
+  },
+
   {
     id: "cheongju-mihogang",
     name: "청주 미호강 파크골프장",
@@ -435,23 +467,43 @@ window.SQ_COURSES = [
     linkLabel: "청주시청",
     note: "미호강 둔치에 조성된 대형 구장입니다. 예약 창구와 동절기 운영 여부는 청주시 체육시설 안내에서 확인하세요."
   },
+
   {
-    id: "daejeon-gapcheon",
-    name: "대전 갑천파크골프장 1구장",
+    id: "jecheon-cheongpungho",
+    name: "청풍호파크골프장",
     region: "충청",
-    sido: "대전",
-    city: "유성구",
-    address: "대전 유성구 탑립동 184-4",
-    holes: 18,
-    fee: "무료",
-    feeType: "무료",
-    reserve: "대전시민 현장 선착순 / 관외 사전예약",
+    sido: "충북",
+    city: "제천시",
+    address: "충북 제천시 금성면 중전리 176 일원",
+    holes: 54,
+    fee: "시민 2,000원 · 시민 외 7,000원 (1회 4시간, 현장 카드결제)",
+    feeType: "유료",
+    reserve: "시민·연회원 현장 입장 · 관외 온라인 예약 (오전·오후 각 10팀)",
     reserveType: "온라인",
-    closed: "지자체 공지 확인",
-    hours: "관외 오전 09:00~13:00 / 오후 14:00~18:00",
-    link: "https://www.daejeon.go.kr",
-    linkLabel: "대전광역시",
-    note: "관외 이용자는 이용일 4주 전부터 2일 전까지 대전시설관리공단 통합예약에서 신청합니다. 하루 관외 정원은 40명입니다."
+    closed: "매주 월요일 · 법정 공휴일 · 3~4월 잔디 보호 휴장",
+    hours: "4~10월 07:00~19:00 / 11~3월 08:00~18:00",
+    link: "https://www.jecheon.go.kr",
+    linkLabel: "제천시공공체육시설예약서비스",
+    note: "청풍호 옆 66,131㎡에 54홀이 있고, 그중 36홀이 대한파크골프협회 공인경기장 인증을 받았습니다. 예약한 본인이 방문해야 합니다."
+  },
+
+  {
+    id: "chungju-ho",
+    name: "충주호 파크골프장",
+    region: "충청",
+    sido: "충북",
+    city: "충주시",
+    address: "충북 충주시 목행동 749-3 일원 (남한강변)",
+    holes: 54,
+    fee: "무료 (관내·관외 모두)",
+    feeType: "무료",
+    reserve: "시민 선착순 · 관외 온라인 예약 (이용 7일 전~하루 전)",
+    reserveType: "온라인",
+    closed: "매주 월요일 · 봄 잔디 휴장 (3~4월)",
+    hours: "동절기 08:30~17:00 / 하절기 08:30~18:00 (점심시간 제외)",
+    link: "https://www.chungju.go.kr",
+    linkLabel: "충주시 통합예약",
+    note: "충주에서 가장 큰 54홀 구장입니다. 관외 정원은 하루 5팀 20명이고, 전화 예약은 받지 않아 온라인으로만 신청합니다."
   },
 
   {
@@ -511,45 +563,8 @@ window.SQ_COURSES = [
     note: "곡교천 둔치 20,435㎡에 조성된 18홀 구장으로 이용료가 없습니다. 장비 대여 여부는 확인되지 않아 채와 공은 직접 준비하는 편이 안전합니다."
   },
 
-  {
-    id: "jecheon-cheongpungho",
-    name: "청풍호파크골프장",
-    region: "충청",
-    sido: "충북",
-    city: "제천시",
-    address: "충북 제천시 금성면 중전리 176 일원",
-    holes: 54,
-    fee: "시민 2,000원 · 시민 외 7,000원 (1회 4시간, 현장 카드결제)",
-    feeType: "유료",
-    reserve: "시민·연회원 현장 입장 · 관외 온라인 예약 (오전·오후 각 10팀)",
-    reserveType: "온라인",
-    closed: "매주 월요일 · 법정 공휴일 · 3~4월 잔디 보호 휴장",
-    hours: "4~10월 07:00~19:00 / 11~3월 08:00~18:00",
-    link: "https://www.jecheon.go.kr",
-    linkLabel: "제천시공공체육시설예약서비스",
-    note: "청풍호 옆 66,131㎡에 54홀이 있고, 그중 36홀이 대한파크골프협회 공인경기장 인증을 받았습니다. 예약한 본인이 방문해야 합니다."
-  },
-
-  {
-    id: "chungju-ho",
-    name: "충주호 파크골프장",
-    region: "충청",
-    sido: "충북",
-    city: "충주시",
-    address: "충북 충주시 목행동 749-3 일원 (남한강변)",
-    holes: 54,
-    fee: "무료 (관내·관외 모두)",
-    feeType: "무료",
-    reserve: "시민 선착순 · 관외 온라인 예약 (이용 7일 전~하루 전)",
-    reserveType: "온라인",
-    closed: "매주 월요일 · 봄 잔디 휴장 (3~4월)",
-    hours: "동절기 08:30~17:00 / 하절기 08:30~18:00 (점심시간 제외)",
-    link: "https://www.chungju.go.kr",
-    linkLabel: "충주시 통합예약",
-    note: "충주에서 가장 큰 54홀 구장입니다. 관외 정원은 하루 5팀 20명이고, 전화 예약은 받지 않아 온라인으로만 신청합니다."
-  },
-
   /* ── 영남 ───────────────────────────────────────────── */
+
   {
     id: "busan-hwamyeong",
     name: "부산 화명생태공원 파크골프장",
@@ -567,60 +582,6 @@ window.SQ_COURSES = [
     link: "https://www.busan.go.kr/parkgolf/parkgolf02",
     linkLabel: "부산광역시 파크골프 안내",
     note: "A~E 각 9홀 45홀 규모로 국내에서 가장 큰 축에 듭니다. 주중은 부산시민 우선, 주말은 누구나 이용할 수 있습니다."
-  },
-  {
-    id: "gyeongju",
-    name: "경주파크골프장 (1·2구장)",
-    region: "영남",
-    sido: "경북",
-    city: "경주시",
-    address: "경북 경주시 석장동 1169-1",
-    holes: 18,
-    fee: "경주시민 6,000원 · 관외 10,000원 (1회 4시간)",
-    feeType: "유료",
-    reserve: "경주공공서비스예약 (1구장·2구장·알천)",
-    reserveType: "온라인",
-    closed: "지자체 공지 확인",
-    hours: "지자체 공지 확인",
-    link: "https://www.gyeongju.go.kr/reserve/",
-    linkLabel: "경주공공서비스예약",
-    note: "시민은 관리사무소 현장 신청, 관외는 온라인 예약 후 현장 카드 결제입니다. 65세 이상 등 감면은 증빙을 확인합니다."
-  },
-  {
-    id: "daegu-bullo",
-    name: "대구 불로파크골프장",
-    region: "영남",
-    sido: "대구",
-    city: "동구",
-    address: "대구 동구 불로동 866-2",
-    holes: 27,
-    fee: "무료",
-    feeType: "무료",
-    reserve: "대구 파크골프 예약시스템 (매주 화요일 08:00 개방)",
-    reserveType: "온라인",
-    closed: "지자체 공지 확인",
-    hours: "화~일 07:00~19:00 (휴식 12:00~13:00)",
-    link: "https://dgpg.daegu.go.kr",
-    linkLabel: "대구 파크골프 예약시스템",
-    note: "매주 화요일 08:00에 2주치 예약이 열립니다. 대구는 구장별로 요일제·현장 입장 방식이 달라 방문 전 확인이 필요합니다."
-  },
-  {
-    id: "yangsan-gasan",
-    name: "양산 가산수변공원 파크골프장",
-    region: "영남",
-    sido: "경남",
-    city: "양산시",
-    address: "경남 양산시 동면 가산리 799 일원",
-    holes: 36,
-    fee: "일반 5,000원 · 65세 이상 2,500원 · 양산시민 2,000원",
-    feeType: "유료",
-    reserve: "양산시민 현장 / 관외 매월 25일 10:00 온라인",
-    reserveType: "온라인",
-    closed: "매주 화요일 · 설·추석 연휴",
-    hours: "10~3월 08:00~12:00 / 13:00~18:00",
-    link: "https://www.yangsan.go.kr",
-    linkLabel: "양산시청",
-    note: "관외 이용자는 매월 25일 10시부터 다음 달 회차를 예약하고 24시간 안에 결제해야 합니다."
   },
 
   {
@@ -643,41 +604,41 @@ window.SQ_COURSES = [
   },
 
   {
-    id: "gimhae-sulmoe",
-    name: "한림 술뫼파크골프장",
+    id: "daegu-bullo",
+    name: "대구 불로파크골프장",
     region: "영남",
-    sido: "경남",
-    city: "김해시",
-    address: "경남 김해시 한림면 시산리 506 일원 (낙동강 둔치)",
-    holes: 90,
-    fee: "무료 (김해시민·관외 당첨자 모두)",
+    sido: "대구",
+    city: "동구",
+    address: "대구 동구 불로동 866-2",
+    holes: 27,
+    fee: "무료",
     feeType: "무료",
-    reserve: "시민 현장 이용 · 타 시·군 온라인 추첨 (매주 화요일 14시)",
+    reserve: "대구 파크골프 예약시스템 (매주 화요일 08:00 개방)",
     reserveType: "온라인",
-    closed: "매주 월요일·법정 공휴일 · 봄 잔디 휴장 (3~5월)",
-    hours: "하절기(4~10월) 06:00~18:00 / 동절기 08:00~17:00",
-    link: "https://www.gimhae.go.kr",
-    linkLabel: "김해시 공공예약포털",
-    note: "낙동강 둔치 113,637㎡에 3개 구장 10개 코스 90홀이 있습니다. 관외는 화요일 오후 2시 추첨으로만 들어갈 수 있습니다."
+    closed: "지자체 공지 확인",
+    hours: "화~일 07:00~19:00 (휴식 12:00~13:00)",
+    link: "https://dgpg.daegu.go.kr",
+    linkLabel: "대구 파크골프 예약시스템",
+    note: "매주 화요일 08:00에 2주치 예약이 열립니다. 대구는 구장별로 요일제·현장 입장 방식이 달라 방문 전 확인이 필요합니다."
   },
 
   {
-    id: "changwon-daesan",
-    name: "대산파크골프장",
+    id: "gyeongju",
+    name: "경주파크골프장 (1·2구장)",
     region: "영남",
-    sido: "경남",
-    city: "창원시",
-    address: "경남 창원시 의창구 대산면 북부리 195-3",
-    holes: 90,
-    fee: "관내 2,000원 · 관외 5,000원 (1회) · 연회원 100,000원",
+    sido: "경북",
+    city: "경주시",
+    address: "경북 경주시 석장동 1169-1",
+    holes: 18,
+    fee: "경주시민 6,000원 · 관외 10,000원 (1회 4시간)",
     feeType: "유료",
-    reserve: "관내 현장 발매 · 관외 온라인 예약 (전월 20일 09시부터)",
+    reserve: "경주공공서비스예약 (1구장·2구장·알천)",
     reserveType: "온라인",
-    closed: "매주 수요일 (공휴일이면 다음 날) · 1월 1일·설·추석 연휴",
-    hours: "하절기(4~9월) 06:00~12:00·13:00~19:00 / 동절기 07:00~12:00·13:00~17:00",
-    link: "https://www.changwon.go.kr",
-    linkLabel: "창원시청",
-    note: "13만 3,000㎡에 10개 코스 90홀과 교육장 22홀을 갖춘 창원 최대 구장입니다. 오전과 오후 가운데 한 번만 이용합니다."
+    closed: "지자체 공지 확인",
+    hours: "지자체 공지 확인",
+    link: "https://www.gyeongju.go.kr/reserve/",
+    linkLabel: "경주공공서비스예약",
+    note: "시민은 관리사무소 현장 신청, 관외는 온라인 예약 후 현장 카드 결제입니다. 65세 이상 등 감면은 증빙을 확인합니다."
   },
 
   {
@@ -718,61 +679,64 @@ window.SQ_COURSES = [
     note: "형산강 둔치 36홀 구장으로 이용료가 없습니다. 1일 1회, 코스별로 한 홀을 마치면 다음 팀이 들어가는 방식입니다."
   },
 
-  /* ── 호남 ───────────────────────────────────────────── */
   {
-    id: "gwangju-seobong",
-    name: "광주 서봉파크골프장",
-    region: "호남",
-    sido: "광주",
-    city: "광산구",
-    address: "광주 광산구 황룡강3자전거길 77",
+    id: "yangsan-gasan",
+    name: "양산 가산수변공원 파크골프장",
+    region: "영남",
+    sido: "경남",
+    city: "양산시",
+    address: "경남 양산시 동면 가산리 799 일원",
     holes: 36,
-    fee: "무료 (일반 36홀 + 장애인 전용 9홀)",
-    feeType: "무료",
-    reserve: "광산구 시설 안내 확인",
-    reserveType: "확인",
-    closed: "매주 월요일",
-    hours: "11~2월 08:00~17:00",
-    link: "https://www.gwangju.go.kr",
-    linkLabel: "광주광역시",
-    note: "황룡강 둔치에 조성된 36홀 구장으로 장애인 전용 9홀이 따로 있습니다. 기상 악화 시 임시 휴장이 잦습니다."
-  },
-  {
-    id: "gwangju-seungchon",
-    name: "광주 승촌파크골프장",
-    region: "호남",
-    sido: "광주",
-    city: "남구",
-    address: "광주 남구 승촌동 588-47 (승촌공원 내)",
-    holes: 36,
-    fee: "남구 주민 1,000원 · 일반 2,000원",
+    fee: "일반 5,000원 · 65세 이상 2,500원 · 양산시민 2,000원",
     feeType: "유료",
-    reserve: "남구청·남구체육회 문의",
-    reserveType: "전화",
-    closed: "지자체 공지 확인",
-    hours: "지자체 공지 확인",
-    link: "https://www.gwangju.go.kr",
-    linkLabel: "광주광역시",
-    note: "영산강 승촌보 인근 36홀 구장입니다. 관외 요금과 예약 방식은 남구청 체육 담당에 확인하세요."
+    reserve: "양산시민 현장 / 관외 매월 25일 10:00 온라인",
+    reserveType: "온라인",
+    closed: "매주 화요일 · 설·추석 연휴",
+    hours: "10~3월 08:00~12:00 / 13:00~18:00",
+    link: "https://www.yangsan.go.kr",
+    linkLabel: "양산시청",
+    note: "관외 이용자는 매월 25일 10시부터 다음 달 회차를 예약하고 24시간 안에 결제해야 합니다."
   },
+
   {
-    id: "suncheon-sangsa",
-    name: "순천 상사파크골프장",
-    region: "호남",
-    sido: "전남",
-    city: "순천시",
-    address: "전남 순천시 상사면 응령리 678-7",
-    holes: 18,
-    fee: "무료",
+    id: "gimhae-sulmoe",
+    name: "한림 술뫼파크골프장",
+    region: "영남",
+    sido: "경남",
+    city: "김해시",
+    address: "경남 김해시 한림면 시산리 506 일원 (낙동강 둔치)",
+    holes: 90,
+    fee: "무료 (김해시민·관외 당첨자 모두)",
     feeType: "무료",
-    reserve: "현장 이용 (순천시 문의)",
-    reserveType: "현장",
-    closed: "매주 월요일",
-    hours: "09:00~17:00",
-    link: "https://www.suncheon.go.kr",
-    linkLabel: "순천시청",
-    note: "예약 없이 이용하는 무료 구장입니다. 순천만국가정원과 함께 당일 일정으로 묶기 좋습니다."
+    reserve: "시민 현장 이용 · 타 시·군 온라인 추첨 (매주 화요일 14시)",
+    reserveType: "온라인",
+    closed: "매주 월요일·법정 공휴일 · 봄 잔디 휴장 (3~5월)",
+    hours: "하절기(4~10월) 06:00~18:00 / 동절기 08:00~17:00",
+    link: "https://www.gimhae.go.kr",
+    linkLabel: "김해시 공공예약포털",
+    note: "낙동강 둔치 113,637㎡에 3개 구장 10개 코스 90홀이 있습니다. 관외는 화요일 오후 2시 추첨으로만 들어갈 수 있습니다."
   },
+
+  {
+    id: "changwon-daesan",
+    name: "대산파크골프장",
+    region: "영남",
+    sido: "경남",
+    city: "창원시",
+    address: "경남 창원시 의창구 대산면 북부리 195-3",
+    holes: 90,
+    fee: "관내 2,000원 · 관외 5,000원 (1회) · 연회원 100,000원",
+    feeType: "유료",
+    reserve: "관내 현장 발매 · 관외 온라인 예약 (전월 20일 09시부터)",
+    reserveType: "온라인",
+    closed: "매주 수요일 (공휴일이면 다음 날) · 1월 1일·설·추석 연휴",
+    hours: "하절기(4~9월) 06:00~12:00·13:00~19:00 / 동절기 07:00~12:00·13:00~17:00",
+    link: "https://www.changwon.go.kr",
+    linkLabel: "창원시청",
+    note: "13만 3,000㎡에 10개 코스 90홀과 교육장 22홀을 갖춘 창원 최대 구장입니다. 오전과 오후 가운데 한 번만 이용합니다."
+  },
+
+  /* ── 호남 ───────────────────────────────────────────── */
 
   {
     id: "jeonju-innovation",
@@ -810,6 +774,44 @@ window.SQ_COURSES = [
     link: "https://www.gunsan.go.kr",
     linkLabel: "군산시청",
     note: "2025년 11월 개장한 18홀 구장으로 페어웨이가 좁고 벙커가 많아 난이도가 있는 편입니다. 신분증을 확인한 뒤 무인발권기에서 결제합니다."
+  },
+
+  {
+    id: "iksan-mokcheon",
+    name: "목천지구 이리로 파크골프장",
+    region: "호남",
+    sido: "전북",
+    city: "익산시",
+    address: "전북 익산시 오산면 목천리 655-13 (만경강변)",
+    holes: 36,
+    fee: "익산시민 3,000원 · 관외 6,000원 (1회 4시간)",
+    feeType: "유료",
+    reserve: "시민 현장 결제 · 관외 온라인 예약 (이용 7일 전부터)",
+    reserveType: "온라인",
+    closed: "매주 월요일 · 5월 1일 · 잔디 보호기간",
+    hours: "4~9월 07:00~18:00 / 10~3월 08:00~17:00",
+    link: "https://www.iksan.go.kr",
+    linkLabel: "익산시 통합예약",
+    note: "만경강변 제1·2구장 36홀 구장입니다. 관외 정원은 오전·오후 각 20명이고, 1인 1일 1회 4시간까지 이용합니다."
+  },
+
+  {
+    id: "suncheon-sangsa",
+    name: "순천 상사파크골프장",
+    region: "호남",
+    sido: "전남",
+    city: "순천시",
+    address: "전남 순천시 상사면 응령리 678-7",
+    holes: 18,
+    fee: "무료",
+    feeType: "무료",
+    reserve: "현장 이용 (순천시 문의)",
+    reserveType: "현장",
+    closed: "매주 월요일",
+    hours: "09:00~17:00",
+    link: "https://www.suncheon.go.kr",
+    linkLabel: "순천시청",
+    note: "예약 없이 이용하는 무료 구장입니다. 순천만국가정원과 함께 당일 일정으로 묶기 좋습니다."
   },
 
   {
@@ -851,25 +853,45 @@ window.SQ_COURSES = [
   },
 
   {
-    id: "iksan-mokcheon",
-    name: "목천지구 이리로 파크골프장",
+    id: "gwangju-seobong",
+    name: "광주 서봉파크골프장",
     region: "호남",
-    sido: "전북",
-    city: "익산시",
-    address: "전북 익산시 오산면 목천리 655-13 (만경강변)",
+    sido: "광주",
+    city: "광산구",
+    address: "광주 광산구 황룡강3자전거길 77",
     holes: 36,
-    fee: "익산시민 3,000원 · 관외 6,000원 (1회 4시간)",
+    fee: "무료 (일반 36홀 + 장애인 전용 9홀)",
+    feeType: "무료",
+    reserve: "광산구 시설 안내 확인",
+    reserveType: "확인",
+    closed: "매주 월요일",
+    hours: "11~2월 08:00~17:00",
+    link: "https://www.gwangju.go.kr",
+    linkLabel: "광주광역시",
+    note: "황룡강 둔치에 조성된 36홀 구장으로 장애인 전용 9홀이 따로 있습니다. 기상 악화 시 임시 휴장이 잦습니다."
+  },
+
+  {
+    id: "gwangju-seungchon",
+    name: "광주 승촌파크골프장",
+    region: "호남",
+    sido: "광주",
+    city: "남구",
+    address: "광주 남구 승촌동 588-47 (승촌공원 내)",
+    holes: 36,
+    fee: "남구 주민 1,000원 · 일반 2,000원",
     feeType: "유료",
-    reserve: "시민 현장 결제 · 관외 온라인 예약 (이용 7일 전부터)",
-    reserveType: "온라인",
-    closed: "매주 월요일 · 5월 1일 · 잔디 보호기간",
-    hours: "4~9월 07:00~18:00 / 10~3월 08:00~17:00",
-    link: "https://www.iksan.go.kr",
-    linkLabel: "익산시 통합예약",
-    note: "만경강변 제1·2구장 36홀 구장입니다. 관외 정원은 오전·오후 각 20명이고, 1인 1일 1회 4시간까지 이용합니다."
+    reserve: "남구청·남구체육회 문의",
+    reserveType: "전화",
+    closed: "지자체 공지 확인",
+    hours: "지자체 공지 확인",
+    link: "https://www.gwangju.go.kr",
+    linkLabel: "광주광역시",
+    note: "영산강 승촌보 인근 36홀 구장입니다. 관외 요금과 예약 방식은 남구청 체육 담당에 확인하세요."
   },
 
   /* ── 제주 ───────────────────────────────────────────── */
+
   {
     id: "jeju-hoecheon",
     name: "회천(제주시 생활체육공원) 파크골프장",
@@ -888,6 +910,7 @@ window.SQ_COURSES = [
     linkLabel: "제주특별자치도 통합예약",
     note: "제주시 공공체육시설 FAQ는 파크골프장 사전예약을 받지 않는다고 안내합니다. 요금·입장 순서는 064-759-8375로 확인하세요."
   },
+
   {
     id: "jeju-namwon",
     name: "남원파크골프장",
@@ -906,6 +929,7 @@ window.SQ_COURSES = [
     linkLabel: "제주 공공체육시설 예약",
     note: "2022년 18홀 개장 후 2026년 36홀로 확장된 구장입니다. 관외 이용 조건은 서귀포시 체육회에 확인하세요."
   },
+
   {
     id: "jeju-chilsipri",
     name: "칠십리파크골프장",
@@ -924,6 +948,9 @@ window.SQ_COURSES = [
     linkLabel: "제주 공공체육시설 예약",
     note: "서귀포 시내에서 가까운 18홀 구장입니다. 무료 구장이라도 관외 이용 조건이 있을 수 있습니다."
   },
+
+
+
   {
     id: "jeju-letsrun",
     name: "렛츠런파크 제주 말테마 파크골프장",
@@ -942,6 +969,21 @@ window.SQ_COURSES = [
     linkLabel: "렛츠런파크",
     note: "2026년부터 예약제를 없애고 자유 이용으로 바뀌었습니다. 채·공 대여 수량은 064-786-8190으로 확인하세요."
   }
+];
+
+/* ── 지역별 문화·관광 혜택 ───────────────────────────── */
+window.SQ_BENEFITS = [
+  {
+    id: "palace",
+    region: "전국",
+    type: "궁궐·왕릉",
+    title: "경복궁·창덕궁 등 4대궁과 종묘·조선왕릉",
+    target: "만 65세 이상 (신분증 제시)",
+    value: "일반 관람료 전액 면제",
+    note: "궁능유적본부가 운영하는 궁궐·능원에 공통 적용됩니다. 야간 특별관람처럼 별도로 판매하는 상품은 요금표를 확인하세요.",
+    link: "https://royal.khs.go.kr",
+    linkLabel: "궁능유적본부"
+  },
 ];
 
 /* ── 지역별 문화·관광 혜택 ───────────────────────────── */
