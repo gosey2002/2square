@@ -16,7 +16,7 @@ var CORE = [
   "/guide.html",
   "/manifest.webmanifest",
   "/assets/favicon.svg",
-  "/assets/style.css?v=20261211b",
+  "/assets/style.css?v=20261217a",
   "/assets/app.js?v=20261216d",
   "/assets/data.js?v=20261214b",
   "/assets/icons/icon-192.png",
