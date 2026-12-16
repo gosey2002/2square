@@ -355,6 +355,7 @@
           if (res && (res.success === "true" || res.success === true)) {
             var ev = kind === "통신 3사" ? "telecom_consult_click" : "coway_consult_click";
             track(ev, { page: PAGE, method: "form_submit", consult_type: kind, interest: data.interest || "" });
+            track("generate_lead", { page: PAGE, consult_type: kind, method: "form_submit" });
             setStatus("ok", "상담 신청이 접수되었습니다. 영업일 기준 1~2일 안에 연락드리겠습니다.");
             form.reset();
           } else {
