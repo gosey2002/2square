@@ -1085,4 +1085,6 @@ li { margin-bottom: 0.35em; }
 /* ── 전환 CTA·상품 카드: 카드 길이가 달라도 버튼을 카드 하단에 맞춤 ── */
 .shop-card--cta { display: flex; flex-direction: column; }
 .shop-card--cta h3 { margin-top: 0; }
+.shop-card--cta > ul { margin-bottom: 14px; }
+.shop-card--cta > p:last-of-type { margin-bottom: 14px; }
 .shop-card--cta > a.btn { margin-top: auto; }
