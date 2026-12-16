@@ -663,7 +663,7 @@
       } else if (href.indexOf("tel:") === 0) {
         track("phone_click", { page: PAGE, phone: href.replace("tel:", ""), link_text: label });
       } else if (href.indexOf("#consult") !== -1) {
-        var target = href.split("#")[0];
+        var target = href.split("#")[0] || PAGE + ".html";
         var ev = target.indexOf("telecom") !== -1 ? "telecom_consult_click" : "coway_consult_click";
         track(ev, { page: PAGE, method: "cta", target: href || "#consult", link_text: label });
       }
