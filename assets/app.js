@@ -4,6 +4,14 @@
 (function () {
   "use strict";
 
+  /* ── 공통: GA4 이벤트 전송 ─────────────────────────── */
+  var PAGE = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "") || "index";
+  function track(name, params) {
+    if (typeof window.gtag === "function") {
+      window.gtag("event", name, params || {});
+    }
+  }
+
   /* ── 공통: 헤더 스크롤 ─────────────────────────────── */
   var header = document.querySelector(".site-header");
   function onScroll() {
@@ -345,6 +353,8 @@
         .then(function (res) { return res.json().catch(function () { return {}; }); })
         .then(function (res) {
           if (res && (res.success === "true" || res.success === true)) {
+            var ev = kind === "통신 3사" ? "telecom_consult_click" : "coway_consult_click";
+            track(ev, { page: PAGE, method: "form_submit", consult_type: kind, interest: data.interest || "" });
             setStatus("ok", "상담 신청이 접수되었습니다. 영업일 기준 1~2일 안에 연락드리겠습니다.");
             form.reset();
           } else {
@@ -444,12 +454,14 @@
     btn.addEventListener("click", function () {
       var data = shareData(btn);
       if (navigator.share) {
+        track("share_click", { page: PAGE, method: "native_share" });
         navigator.share(data).catch(function (err) {
           // 사용자가 공유 시트를 닫은 경우는 그대로 종료
           if (err && err.name === "AbortError") return;
           copyLink(data.url, afterCopy);
         });
       } else {
+        track("share_click", { page: PAGE, method: "copy_link" });
         copyLink(data.url, afterCopy);
       }
     });
@@ -457,6 +469,7 @@
 
   document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
     btn.addEventListener("click", function () {
+      track("share_click", { page: PAGE, method: "copy_link" });
       copyLink(shareData(btn).url, afterCopy);
     });
   });
@@ -568,6 +581,11 @@
     }
 
     function startInstall() {
+      track("pwa_install_click", {
+        page: PAGE,
+        method: deferredPrompt ? "browser_prompt" : "manual_guide",
+        platform: isIOS ? "ios" : isAndroid ? "android" : "other"
+      });
       if (deferredPrompt) {
         var p = deferredPrompt;
         deferredPrompt = null;
@@ -608,6 +626,7 @@
     });
 
     window.addEventListener("appinstalled", function () {
+      track("pwa_installed", { page: PAGE, platform: isIOS ? "ios" : isAndroid ? "android" : "other" });
       deferredPrompt = null;
       if (installBar && installBar.parentNode) installBar.parentNode.removeChild(installBar);
       installBar = null;
@@ -628,4 +647,27 @@
       }
     }
   }
+
+  /* ── 공통: 전환 클릭 추적 (OiO 스토어·전화·상담 이동) ── */
+  document.addEventListener(
+    "click",
+    function (e) {
+      var el = e.target;
+      var a = el && el.closest ? el.closest("a") : null;
+      if (!a) return;
+      var href = a.getAttribute("href") || "";
+      var label = (a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60);
+
+      if (href.indexOf("smartstore.naver.com") !== -1) {
+        track("oio_store_click", { page: PAGE, link_url: href, link_text: label });
+      } else if (href.indexOf("tel:") === 0) {
+        track("phone_click", { page: PAGE, phone: href.replace("tel:", ""), link_text: label });
+      } else if (href.indexOf("#consult") !== -1) {
+        var target = href.split("#")[0];
+        var ev = target.indexOf("telecom") !== -1 ? "telecom_consult_click" : "coway_consult_click";
+        track(ev, { page: PAGE, method: "cta", target: href || "#consult", link_text: label });
+      }
+    },
+    true
+  );
 })();
