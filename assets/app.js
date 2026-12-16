@@ -662,7 +662,7 @@
       if (href.indexOf("smartstore.naver.com") !== -1) {
         track("oio_store_click", { page: PAGE, link_url: href, link_text: label });
       } else if (href.indexOf("tel:") === 0) {
-        track("phone_click", { page: PAGE, phone: href.replace("tel:", ""), link_text: label });
+        track("phone_click", { page: PAGE, link_text: label });
       } else if (href.indexOf("#consult") !== -1) {
         var target = href.split("#")[0] || PAGE + ".html";
         var ev = target.indexOf("telecom") !== -1 ? "telecom_consult_click" : "coway_consult_click";
