@@ -540,6 +540,10 @@ li { margin-bottom: 0.35em; }
   color: #fff;
   box-shadow: 0 4px 12px rgba(15, 139, 108, 0.24);
 }
+a.chip { text-decoration: none; }
+a.chip:hover { text-decoration: none; }
+.quick-nav { margin-top: 16px; }
+[id] { scroll-margin-top: calc(var(--header-h) + 14px); }
 .filter-selects { display: flex; flex-wrap: wrap; gap: 12px; }
 .field { display: flex; flex-direction: column; gap: 5px; }
 .field > label { font-size: 0.84rem; font-weight: 800; color: var(--ink-3); }

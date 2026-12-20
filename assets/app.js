@@ -93,7 +93,18 @@
     var params = new URLSearchParams(window.location.search);
     if (params.get("q")) state.q = params.get("q");
     if (params.get("region")) state.region = params.get("region");
-    if (searchEl && state.q) searchEl.value = state.q;
+    if (params.get("holes")) state.holes = params.get("holes");
+    if (params.get("fee")) state.fee = params.get("fee");
+    if (params.get("reserve")) state.reserve = params.get("reserve");
+    if (params.get("sort")) state.sort = params.get("sort");
+    function syncControls() {
+      if (searchEl) searchEl.value = state.q;
+      if (holesEl) holesEl.value = state.holes;
+      if (feeEl) feeEl.value = state.fee;
+      if (reserveEl) reserveEl.value = state.reserve;
+      if (sortEl) sortEl.value = state.sort;
+    }
+    syncControls();
 
     function matches(c) {
       if (state.region !== "전체" && c.region !== state.region) return false;
@@ -163,7 +174,27 @@
       document.querySelectorAll("[data-region]").forEach(function (b) {
         b.setAttribute("aria-pressed", b.getAttribute("data-region") === state.region ? "true" : "false");
       });
+      document.querySelectorAll("[data-quick-filter]").forEach(function (b) {
+        var spec = (b.getAttribute("data-quick-filter") || "").split(":");
+        var on = state[spec[0]] === spec.slice(1).join(":");
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
     }
+
+    document.querySelectorAll("[data-quick-filter]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var spec = (b.getAttribute("data-quick-filter") || "").split(":");
+        var key = spec[0];
+        var val = spec.slice(1).join(":");
+        if (key === "region" || key === "fee" || key === "reserve" || key === "holes" || key === "q") {
+          state[key] = val;
+          syncControls();
+          render();
+          track("parkgolf_quick_filter", { page: PAGE, filter: key, value: val });
+          grid.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
 
     document.querySelectorAll("[data-region]").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -184,8 +215,7 @@
     if (resetEl) {
       resetEl.addEventListener("click", function () {
         state = { q: "", region: "전체", holes: "전체", fee: "전체", reserve: "전체", sort: "기본" };
-        if (searchEl) searchEl.value = "";
-        [holesEl, feeEl, reserveEl, sortEl].forEach(function (el) { if (el) el.selectedIndex = 0; });
+        syncControls();
         render();
       });
     }
