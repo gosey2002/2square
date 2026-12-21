@@ -4,7 +4,7 @@
    - 항상 최신 콘텐츠를 먼저 받아오고, 성공한 응답을 캐시에 갱신
    - 오프라인이거나 네트워크가 느릴 때(4.5초 초과) 캐시로 대체
    ========================================================================== */
-var CACHE = "t2s-20261221a";
+var CACHE = "t2s-20261222a";
 
 var CORE = [
   "/",
@@ -18,7 +18,7 @@ var CORE = [
   "/assets/favicon.svg",
   "/assets/style.css?v=20261221a",
   "/assets/app.js?v=20261221a",
-  "/assets/data.js?v=20261214b",
+  "/assets/data.js?v=20261222a",
   "/assets/icons/icon-192.png",
   "/assets/icons/icon-512.png",
   "/assets/icons/apple-touch-icon.png",

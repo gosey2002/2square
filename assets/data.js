@@ -984,21 +984,6 @@ window.SQ_BENEFITS = [
     link: "https://royal.khs.go.kr",
     linkLabel: "궁능유적본부"
   },
-];
-
-/* ── 지역별 문화·관광 혜택 ───────────────────────────── */
-window.SQ_BENEFITS = [
-  {
-    id: "palace",
-    region: "전국",
-    type: "궁궐·왕릉",
-    title: "경복궁·창덕궁 등 4대궁과 종묘·조선왕릉",
-    target: "만 65세 이상 (신분증 제시)",
-    value: "일반 관람료 전액 면제",
-    note: "궁능유적본부가 운영하는 궁궐·능원에 공통 적용됩니다. 야간 특별관람처럼 별도로 판매하는 상품은 요금표를 확인하세요.",
-    link: "https://royal.khs.go.kr",
-    linkLabel: "궁능유적본부"
-  },
   {
     id: "museum",
     region: "전국",
