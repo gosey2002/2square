@@ -1102,3 +1102,37 @@ a.chip:hover { text-decoration: none; }
 .shop-card--cta > ul { margin-bottom: 14px; }
 .shop-card--cta > p:last-of-type { margin-bottom: 14px; }
 .shop-card--cta > a.btn { margin-top: auto; }
+
+/* ── 자주 묻는 질문 (접이식) ─────────────────────────── */
+.faq-list { display: flex; flex-direction: column; gap: 12px; }
+.faq-item {
+  background: var(--white);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-m);
+  box-shadow: var(--shadow-s);
+  padding: 0 22px;
+}
+.faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 18px 28px 18px 0;
+  font-weight: 800;
+  font-size: 1.02rem;
+  color: var(--ink);
+  position: relative;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--emerald-d);
+  line-height: 1;
+}
+.faq-item[open] summary::after { content: "−"; }
+.faq-item summary:focus-visible { outline: 2px solid var(--emerald); outline-offset: 3px; border-radius: 6px; }
+.faq-item p { margin: 0 0 20px; color: var(--ink-2); font-size: 0.95rem; line-height: 1.75; }

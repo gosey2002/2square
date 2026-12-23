@@ -261,6 +261,14 @@
     var bCount = document.getElementById("benefitCount");
     var bSearch = document.getElementById("benefitSearch");
 
+    var bParams = new URLSearchParams(window.location.search);
+    if (bParams.get("bregion")) bState.region = bParams.get("bregion");
+    if (bParams.get("btype")) bState.type = bParams.get("btype");
+    if (bParams.get("bq")) {
+      bState.q = bParams.get("bq");
+      if (bSearch) bSearch.value = bState.q;
+    }
+
     function bMatch(b) {
       if (bState.region !== "전체" && b.region !== bState.region && !(bState.region !== "전국" && b.region === "전국")) return false;
       if (bState.type !== "전체" && b.type !== bState.type) return false;
@@ -302,7 +310,29 @@
       document.querySelectorAll("[data-btype]").forEach(function (el) {
         el.setAttribute("aria-pressed", el.getAttribute("data-btype") === bState.type ? "true" : "false");
       });
+      document.querySelectorAll("[data-bquick]").forEach(function (el) {
+        var spec = (el.getAttribute("data-bquick") || "").split(":");
+        var key = spec[0];
+        var val = spec.slice(1).join(":");
+        var on = (key === "region" && bState.region === val) || (key === "type" && bState.type === val) || (key === "q" && bState.q === val);
+        el.setAttribute("aria-pressed", on ? "true" : "false");
+      });
     }
+
+    document.querySelectorAll("[data-bquick]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        var spec = (el.getAttribute("data-bquick") || "").split(":");
+        var key = spec[0];
+        var val = spec.slice(1).join(":");
+        if (key === "region" || key === "type" || key === "q") {
+          bState[key] = val;
+          if (key === "q" && bSearch) bSearch.value = val;
+          bRender();
+          track("benefits_quick_filter", { page: PAGE, filter: key, value: val });
+          bGrid.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
 
     document.querySelectorAll("[data-bregion]").forEach(function (el) {
       el.addEventListener("click", function () { bState.region = el.getAttribute("data-bregion"); bRender(); });
