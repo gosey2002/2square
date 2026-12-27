@@ -33,7 +33,7 @@
 <meta name="theme-color" content="#0f8b6c">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css">
-<link rel="stylesheet" href="assets/style.css?v=20261225a">
+<link rel="stylesheet" href="assets/style.css?v=20261228a">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
@@ -52,7 +52,7 @@
   "inLanguage": "ko-KR",
   "isPartOf": { "@type": "WebSite", "name": "투스퀘어 2Square", "url": "https://2square.4usquare.co.kr/" },
   "publisher": { "@type": "Organization", "name": "투스퀘어 2Square", "url": "https://2square.4usquare.co.kr/" },
-  "dateModified": "2026-12-21"
+  "dateModified": "2026-12-28"
 }
 </script>
 <script type="application/ld+json">
@@ -142,6 +142,8 @@
         <button class="chip" type="button" data-quick-filter="region:수도권" aria-pressed="false">수도권 12곳</button>
         <a class="chip" href="guide.html">입문 가이드</a>
         <a class="chip" href="#reserve-guide">예약 전 확인사항</a>
+        <a class="chip" href="https://seinet.tistory.com/134" target="_blank" rel="noopener">65세 이상 무료·할인 정리 <span aria-hidden="true">↗</span></a>
+        <a class="chip" href="#faq">자주 묻는 질문</a>
       </div>
     </div>
   </section>
@@ -215,11 +217,11 @@
       </form>
 
       <div class="result-bar">
-        <p style="margin:0">조건에 맞는 구장 <strong id="courseCount">50</strong>곳</p>
+        <p style="margin:0" role="status" aria-live="polite">조건에 맞는 구장 <strong id="courseCount">50</strong>곳</p>
         <p style="margin:0;font-size:0.86rem;color:var(--ink-3)">요금·운영 시간은 2026년 12월 공개 자료 기준입니다.</p>
       </div>
 
-      <div class="card-grid" id="courseGrid" aria-live="polite"></div>
+      <div class="card-grid" id="courseGrid"></div>
     </div>
   </section>
 
@@ -347,6 +349,45 @@
         처음 가시는 거라면 <a href="guide.html">파크골프 입문 가이드</a>에서 장비·규칙·에티켓을 먼저 확인해 보세요.
         라운딩 뒤 생활용품이 필요하면 <a href="living.html#store">생활·건강관의 OiO 추천 목록</a>에서 바로 확인하실 수 있습니다.
       </p>
+
+      <div class="panel" style="margin-top:26px">
+        <h3 style="margin-top:0">파크골프 가이드 더 읽어보기</h3>
+        <ul style="margin-bottom:0">
+          <li><a href="https://seinet.tistory.com/134" target="_blank" rel="noopener">전국 65세 이상 무료·할인 파크골프장 지역별 총정리</a> — 지자체별 무료 개방·감면 조건과 신청 방법.</li>
+          <li><a href="https://seinet.tistory.com/113" target="_blank" rel="noopener">전국 파크골프장 예약 방법·이용료 총정리</a> — 무료 18곳·온라인 예약 27곳, 관내·관외 요금과 감면까지.</li>
+          <li><a href="https://seinet.tistory.com/141" target="_blank" rel="noopener">파크골프 스트레칭·준비운동 총정리</a> — 라운딩 전 5분 준비운동과 후 3분 정리운동.</li>
+          <li><a href="https://seinet.tistory.com/94" target="_blank" rel="noopener">파크골프 규칙·벌타·용어 총정리</a> — OB·언플레이어블·볼마커·티샷 순서.</li>
+          <li><a href="https://seinet.tistory.com/83" target="_blank" rel="noopener">파크골프 입문 장비 고르기</a> — 채·공·신발 공인 규격과 첫 구매 순서.</li>
+          <li><a href="https://seinet.tistory.com/72" target="_blank" rel="noopener">겨울철 파크골프 라운딩 총정리</a> — 복장·장갑·채 관리와 동절기 구장 확인.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <!-- ── 자주 묻는 질문 ───────────────────────────── -->
+  <section class="section section-cream" id="faq">
+    <div class="container container-narrow">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2>파크골프장 이용, 자주 묻는 질문</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>겨울철에도 파크골프장을 이용할 수 있나요?</summary>
+          <p>많은 구장이 12~3월 잔디 보호를 위해 휴장하거나 운영 시간을 줄입니다. 눈·비로 인한 당일 임시 휴장은 운영기관 공지에만 올라오는 경우가 많으므로 출발 전에 운영기관 공지를 확인하는 것이 안전합니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>관내 주민과 관외 이용자의 요금이 다른가요?</summary>
+          <p>같은 구장도 관내 주민과 관외 이용자의 요금·접수 방식이 다릅니다. 신분증으로 거주지를 확인하는 곳이 많으므로 예약 전에 거주지 기준 요금을 확인하세요.</p>
+        </details>
+        <details class="faq-item">
+          <summary>예약 후 결제 기한이 있나요?</summary>
+          <p>예약만 하고 결제하지 않으면 자동 취소되는 곳이 있습니다. 서울시 예약은 5시간, 김포는 24시간 안에 결제해야 확정되는 등 구장마다 기한이 다릅니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>무료로 이용할 수 있는 파크골프장도 있나요?</summary>
+          <p>있습니다. 목록의 이용료 필터에서 '무료'를 고르면 무료로 운영되는 구장만 볼 수 있습니다. 무료 구장은 예약 없이 현장 접수로 운영되는 경우가 많아 대기 시간이 생길 수 있습니다.</p>
+        </details>
+      </div>
     </div>
   </section>
   <!-- ── 공유하기 ──────────────────────────────────── -->
@@ -441,6 +482,6 @@
 </nav>
 
 <script src="assets/data.js?v=20261222a"></script>
-<script src="assets/app.js?v=20261225a"></script>
+<script src="assets/app.js?v=20261228a"></script>
 </body>
 </html>
