@@ -81,7 +81,7 @@
   var grid = document.getElementById("courseGrid");
 
   if (grid && window.SQ_COURSES) {
-    var state = { q: "", region: "전체", holes: "전체", fee: "전체", reserve: "전체", sort: "기본" };
+    var state = { q: "", region: "전체", holes: "전체", fee: "전체", reserve: "전체", winter: "전체", sort: "기본" };
     var countEl = document.getElementById("courseCount");
     var searchEl = document.getElementById("courseSearch");
     var holesEl = document.getElementById("filterHoles");
@@ -97,6 +97,7 @@
     if (params.get("fee")) state.fee = params.get("fee");
     if (params.get("reserve")) state.reserve = params.get("reserve");
     if (params.get("sort")) state.sort = params.get("sort");
+    if (params.get("winter")) state.winter = params.get("winter");
     function syncControls() {
       if (searchEl) searchEl.value = state.q;
       if (holesEl) holesEl.value = state.holes;
@@ -114,8 +115,9 @@
       if (state.fee === "무료" && c.feeType !== "무료") return false;
       if (state.fee === "유료" && c.feeType !== "유료") return false;
       if (state.reserve !== "전체" && c.reserveType !== state.reserve) return false;
+      if (state.winter === "휴장" && !c.winterClosed) return false;
       if (state.q) {
-        var hay = norm(c.name + c.address + c.city + c.sido + c.region + c.reserve + c.fee);
+        var hay = norm(c.name + c.address + c.city + c.sido + c.region + c.reserve + c.fee + c.closed + c.hours);
         var needle = norm(state.q);
         if (hay.indexOf(needle) === -1) return false;
       }
@@ -152,6 +154,7 @@
             '<div class="badges">' +
               '<span class="badge badge-holes">' + c.holes + "홀</span>" +
               feeBadge(c) + reserveBadge(c) +
+              (c.winterClosed ? '<span class="badge badge-winter">동절기 휴장</span>' : "") +
             "</div>" +
             '<p class="course-note">' + esc(c.note) + "</p>" +
           "</div>" +
@@ -186,7 +189,7 @@
         var spec = (b.getAttribute("data-quick-filter") || "").split(":");
         var key = spec[0];
         var val = spec.slice(1).join(":");
-        if (key === "region" || key === "fee" || key === "reserve" || key === "holes" || key === "q") {
+        if (key === "region" || key === "fee" || key === "reserve" || key === "holes" || key === "winter" || key === "q") {
           state[key] = val;
           syncControls();
           render();
@@ -214,7 +217,7 @@
     if (sortEl) sortEl.addEventListener("change", function () { state.sort = sortEl.value; render(); });
     if (resetEl) {
       resetEl.addEventListener("click", function () {
-        state = { q: "", region: "전체", holes: "전체", fee: "전체", reserve: "전체", sort: "기본" };
+        state = { q: "", region: "전체", holes: "전체", fee: "전체", reserve: "전체", winter: "전체", sort: "기본" };
         syncControls();
         render();
       });

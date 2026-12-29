@@ -478,6 +478,10 @@ li { margin-bottom: 0.35em; }
 .badge-check { background: var(--ivory-2); color: #8a6a3a; }
 .badge-online { background: #e9f1fb; color: #215d9c; }
 .badge-holes { background: #f2ecfb; color: #5a3d99; }
+.badge-winter { background: #e3eef5; color: #1d5b78; }
+.winter-list { margin: 8px 0 18px; padding-left: 20px; }
+.winter-list li { margin-bottom: 6px; }
+.winter-list a { font-weight: 700; }
 .course-foot {
   padding: 14px 22px 20px;
   display: flex;
